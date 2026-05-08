@@ -1,0 +1,2 @@
+# ai-daily-report
+??AI?????? - AI News, GitHub Trending, LLM Progress
