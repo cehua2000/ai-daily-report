@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{DATE}} - AI Daily Report</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a2e;
+            --bg-card-hover: #222240;
+            --accent-cyan: #00f0ff;
+            --accent-purple: #b44aff;
+            --accent-pink: #ff2d75;
+            --accent-green: #00ff88;
+            --text-primary: #e8e8f0;
+            --text-secondary: #8888aa;
+            --text-muted: #555570;
+            --border-color: #2a2a40;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.8;
+        }
+        .bg-grid {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image:
+                linear-gradient(rgba(0,240,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,240,255,0.03) 1px, transparent 1px);
+            background-size: 60px 60px; z-index: 0; pointer-events: none;
+        }
+        .container {
+            position: relative; z-index: 10;
+            max-width: 900px; margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 8px;
+            color: var(--text-muted); text-decoration: none;
+            font-family: 'Space Mono', monospace; font-size: 13px;
+            margin-bottom: 40px; transition: color 0.2s;
+        }
+        .back-link:hover { color: var(--accent-cyan); }
+        .report-header {
+            margin-bottom: 48px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .report-date {
+            font-family: 'Space Mono', monospace;
+            font-size: 14px; color: var(--accent-cyan);
+            letter-spacing: 2px; margin-bottom: 12px;
+        }
+        .report-title {
+            font-size: clamp(28px, 5vw, 42px);
+            font-weight: 900; line-height: 1.2; margin-bottom: 16px;
+        }
+        .report-title .highlight {
+            background: linear-gradient(135deg, #00f0ff, #b44aff);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .section { margin-bottom: 48px; }
+        .section-header {
+            display: flex; align-items: center; gap: 12px;
+            margin-bottom: 24px; padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .section-icon {
+            width: 40px; height: 40px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px;
+        }
+        .section-icon.news { background: rgba(0,240,255,0.1); }
+        .section-icon.github { background: rgba(0,255,136,0.1); }
+        .section-icon.llm { background: rgba(180,74,255,0.1); }
+        .section-icon.summary { background: rgba(255,45,117,0.1); }
+        .section-name {
+            font-size: 18px; font-weight: 700;
+        }
+        .item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 12px;
+            transition: all 0.2s;
+        }
+        .item:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(0,240,255,0.15);
+        }
+        .item-title {
+            font-size: 16px; font-weight: 700;
+            margin-bottom: 8px; line-height: 1.5;
+        }
+        .item-title a {
+            color: var(--text-primary); text-decoration: none;
+        }
+        .item-title a:hover { color: var(--accent-cyan); }
+        .item-desc {
+            font-size: 14px; color: var(--text-secondary);
+            line-height: 1.7; margin-bottom: 8px;
+        }
+        .item-meta {
+            font-size: 12px; color: var(--text-muted);
+            font-family: 'Space Mono', monospace;
+        }
+        .item-meta a {
+            color: var(--accent-cyan); text-decoration: none;
+        }
+        .item-meta a:hover { text-decoration: underline; }
+        .summary-box {
+            background: linear-gradient(135deg, rgba(0,240,255,0.05), rgba(180,74,255,0.05));
+            border: 1px solid rgba(0,240,255,0.15);
+            border-radius: 16px;
+            padding: 28px;
+        }
+        .summary-box p {
+            font-size: 15px; color: var(--text-secondary);
+            line-height: 1.8;
+        }
+        .footer {
+            margin-top: 48px; padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            font-size: 13px; color: var(--text-muted);
+            font-family: 'Space Mono', monospace;
+        }
+        @media (max-width: 768px) {
+            .container { padding: 24px 16px 60px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="container">
+        <a href="../index.html" class="back-link">&larr; 返回首页</a>
+
+        <div class="report-header">
+            <div class="report-date">{{DATE}}</div>
+            <h1 class="report-title">每日<span class="highlight">AI科技</span>资讯</h1>
+        </div>
+
+        <!-- Section 1: AI News -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon news">📰</div>
+                <div class="section-name">全网最新AI科技新闻</div>
+            </div>
+            {{NEWS_ITEMS}}
+        </div>
+
+        <!-- Section 2: GitHub Projects -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon github">🐙</div>
+                <div class="section-name">热门GitHub开源项目</div>
+            </div>
+            {{GITHUB_ITEMS}}
+        </div>
+
+        <!-- Section 3: LLM Progress -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon llm">🧠</div>
+                <div class="section-name">大模型技术进展</div>
+            </div>
+            {{LLM_ITEMS}}
+        </div>
+
+        <!-- Summary -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon summary">💡</div>
+                <div class="section-name">今日要点总结</div>
+            </div>
+            <div class="summary-box">
+                <p>{{SUMMARY}}</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            &copy; 2026 AI Daily Report &middot; Powered by SOLO AI
+        </div>
+    </div>
+</body>
+</html>
