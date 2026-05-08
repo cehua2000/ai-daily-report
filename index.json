@@ -1,10 +1,20 @@
 {
-  "last_update": "2026-05-08",
+  "last_update": "2026-05-09",
   "stats": {
-    "total_news": 0,
-    "total_github": 0,
-    "total_llm": 0,
-    "total_days": 0
+    "total_news": 7,
+    "total_github": 5,
+    "total_llm": 5,
+    "total_days": 1
   },
-  "reports": []
+  "reports": [
+    {
+      "date": "2026-05-09",
+      "title": "2026-05-09 AI科技日报",
+      "summary": "Anthropic年收入300亿超越OpenAI成AI新霸主，获谷歌400亿投资；马斯克解散xAI；Claude 4登顶LMSYS评测；AI Agent项目持续火爆GitHub。",
+      "file": "2026-05-09.html",
+      "news_count": 7,
+      "github_count": 5,
+      "llm_count": 5
+    }
+  ]
 }

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026-05-09 - AI Daily Report</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a2e;
+            --bg-card-hover: #222240;
+            --accent-cyan: #00f0ff;
+            --accent-purple: #b44aff;
+            --accent-pink: #ff2d75;
+            --accent-green: #00ff88;
+            --text-primary: #e8e8f0;
+            --text-secondary: #8888aa;
+            --text-muted: #555570;
+            --border-color: #2a2a40;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.8;
+        }
+        .bg-grid {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image:
+                linear-gradient(rgba(0,240,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,240,255,0.03) 1px, transparent 1px);
+            background-size: 60px 60px; z-index: 0; pointer-events: none;
+        }
+        .container {
+            position: relative; z-index: 10;
+            max-width: 900px; margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 8px;
+            color: var(--text-muted); text-decoration: none;
+            font-family: 'Space Mono', monospace; font-size: 13px;
+            margin-bottom: 40px; transition: color 0.2s;
+        }
+        .back-link:hover { color: var(--accent-cyan); }
+        .report-header {
+            margin-bottom: 48px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .report-date {
+            font-family: 'Space Mono', monospace;
+            font-size: 14px; color: var(--accent-cyan);
+            letter-spacing: 2px; margin-bottom: 12px;
+        }
+        .report-title {
+            font-size: clamp(28px, 5vw, 42px);
+            font-weight: 900; line-height: 1.2; margin-bottom: 16px;
+        }
+        .report-title .highlight {
+            background: linear-gradient(135deg, #00f0ff, #b44aff);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .section { margin-bottom: 48px; }
+        .section-header {
+            display: flex; align-items: center; gap: 12px;
+            margin-bottom: 24px; padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .section-icon {
+            width: 40px; height: 40px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px;
+        }
+        .section-icon.news { background: rgba(0,240,255,0.1); }
+        .section-icon.github { background: rgba(0,255,136,0.1); }
+        .section-icon.llm { background: rgba(180,74,255,0.1); }
+        .section-icon.summary { background: rgba(255,45,117,0.1); }
+        .section-name {
+            font-size: 18px; font-weight: 700;
+        }
+        .item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 12px;
+            transition: all 0.2s;
+        }
+        .item:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(0,240,255,0.15);
+        }
+        .item-title {
+            font-size: 16px; font-weight: 700;
+            margin-bottom: 8px; line-height: 1.5;
+        }
+        .item-title a {
+            color: var(--text-primary); text-decoration: none;
+        }
+        .item-title a:hover { color: var(--accent-cyan); }
+        .item-desc {
+            font-size: 14px; color: var(--text-secondary);
+            line-height: 1.7; margin-bottom: 8px;
+        }
+        .item-meta {
+            font-size: 12px; color: var(--text-muted);
+            font-family: 'Space Mono', monospace;
+        }
+        .item-meta a {
+            color: var(--accent-cyan); text-decoration: none;
+        }
+        .item-meta a:hover { text-decoration: underline; }
+        .summary-box {
+            background: linear-gradient(135deg, rgba(0,240,255,0.05), rgba(180,74,255,0.05));
+            border: 1px solid rgba(0,240,255,0.15);
+            border-radius: 16px;
+            padding: 28px;
+        }
+        .summary-box p {
+            font-size: 15px; color: var(--text-secondary);
+            line-height: 1.8;
+        }
+        .footer {
+            margin-top: 48px; padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            font-size: 13px; color: var(--text-muted);
+            font-family: 'Space Mono', monospace;
+        }
+        @media (max-width: 768px) {
+            .container { padding: 24px 16px 60px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="container">
+        <a href="../index.html" class="back-link">&larr; 返回首页</a>
+
+        <div class="report-header">
+            <div class="report-date">2026-05-09 星期六</div>
+            <h1 class="report-title">每日<span class="highlight">AI科技</span>资讯</h1>
+        </div>
+
+        <!-- Section 1: AI News -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon news">📰</div>
+                <div class="section-name">全网最新AI科技新闻</div>
+            </div>
+
+            <div class="item">
+                <div class="item-title"><a href="http://m.toutiao.com/group/7634063644564767232/" target="_blank">Anthropic年收入突破300亿美元，超越OpenAI成为美国AI新霸主</a></div>
+                <div class="item-desc">Anthropic发布最新财报，年收入达到300亿美元，15个月内翻了30倍，训练成本仅为竞争对手的四分之一。这家由前OpenAI高管创立的公司正在改写AI产业格局，标志着硅谷"叛将逆袭"的历史性时刻。</div>
+                <div class="item-meta">来源: 今日头条</div>
+            </div>
+
+            <div class="item">
+                <div class="item-title"><a href="http://m.toutiao.com/group/7636426528838009384/" target="_blank">谷歌向Anthropic投资至多400亿美元，AI史上最大单笔投资</a></div>
+                <div class="item-desc">谷歌宣布向Anthropic投资至多400亿美元，首期100亿现金加上300亿里程碑付款。这笔交易不仅是AI史上最大单笔投资，更意味着谷歌通过算力绑定战略深度锁定Anthropic的云服务需求，AI两强格局正式成型。</div>
+                <div class="item-meta">来源: 网易科技</div>
+            </div>
+
+            <div class="item">
+                <div class="item-title"><a href="http://m.toutiao.com/group/7637496747232674340/" target="_blank">马斯克解散xAI，22万张GPU转租给Anthropic</a></div>
+                <div class="item-desc">2026年AI圈上演"无间道"：马斯克宣布解散xAI，将旗下22万张GPU租给曾经的竞争对手Anthropic。同时谷歌既是SpaceX的二股东，又是Anthropic的"金主爸爸"，AI行业的合纵连横令人瞠目。</div>
+                <div class="item-meta">来源: 今日头条</div>
+            </div>
+
+            <div class="item">
+                <div class="item-title"><a href="http://m.toutiao.com/group/7629314620523610650/" target="_blank">斯坦福大学发布《2026年人工智能指数报告》</a></div>
+                <div class="item-desc">斯坦福大学以人为本人工智能研究所(Stanford HAI)发布《2026年人工智能指数报告》，对全球人工智能发展态势进行了系统评估，涵盖模型性能、经济影响、政策治理等多个维度。</div>
+                <div class="item-meta">来源: 斯坦福HAI</div>
+            </div>
+
+            <div class="item">
+                <div class="item-title"><a href="http://m.toutiao.com/group/7636639687158858250/" target="_blank">谷歌与Anthropic签署2000亿美元云算力协议</a></div>
+                <div class="item-desc">Anthropic与谷歌云签署五年期2000亿美元算力协议，Anthropic将向谷歌云支付巨额费用用于模型训练和推理。这一交易凸显了AI竞赛中算力基础设施的核心战略地位。</div>
+                <div class="item-meta">来源: 今日头条</div>
+            </div>
+
+            <div class="item">
+                <div class="item-title"><a href="http://m.toutiao.com/group/7630313451163812398/" target="_blank">UNESCO推动拉美地区AI教育治理</a></div>
+                <div class="item-desc">联合国教科文组织(UNESCO)发布拉美和加勒比地区AI教育治理报告，指出AI有助于提升基础教育水平，但需要必要的指导和能力培养，以确保技术应用的"有效、合乎伦理且包容"。</div>
+                <div class="item-meta">来源: UNESCO</div>
+            </div>
+
+            <div class="item">
+                <div class="item-title"><a href="http://m.toutiao.com/group/7632411050981294655/" target="_blank">AI"御三家"时代终结，Anthropic+谷歌两强格局成型</a></div>
+                <div class="item-desc">过去两年AI第一梯队的"御三家"——OpenAI、谷歌、Anthropic三足鼎立的格局正式终结。Anthropic凭借Claude 4系列的强势表现和巨额融资，与谷歌形成新的两强争霸态势。</div>
+                <div class="item-meta">来源: 今日头条</div>
+            </div>
+        </div>
+
+        <!-- Section 2: GitHub Projects -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon github">🐙</div>
+                <div class="section-name">热门GitHub开源项目</div>
+            </div>
+
+            <div class="item">
+                <div class="item-title"><a href="https://github.com/obra/superpowers" target="_blank">obra/superpowers - Agent框架</a></div>
+                <div class="item-desc">AI Agent框架项目，总Star数突破102,795，单周新增19,921颗星。这是一个强大的Shell Agent框架，正在引领AI自主开发的新范式。</div>
+                <div class="item-meta">⭐ 102,795 | 语言: Shell | 核心领域: Agent框架</div>
+            </div>
+
+            <div class="item">
+                <div class="item-title"><a href="https://github.com/affaan-m/everything-claude-code" target="_blank">affaan-m/everything-claude-code - Claude Code资源大全</a></div>
+                <div class="item-desc">Claude Code的全面资源集合项目，总Star数达93,202。汇集了Claude Code的使用技巧、配置方案和最佳实践，是Claude用户的必备参考。</div>
+                <div class="item-meta">⭐ 93,202 | 语言: 多语言 | 核心领域: AI编程工具</div>
+            </div>
+
+            <div class="item">
+                <div class="item-title"><a href="https://github.com/NousResearch/Hermes-Agent" target="_blank">NousResearch/Hermes Agent - AI智能体</a></div>
+                <div class="item-desc">NousResearch出品的Hermes Agent项目连续两天霸榜GitHub Trending，单日涨星7,671颗，总星数突破51,809。这是一个具备自主"生长"能力的AI Agent，代表了Agent技术的新方向。</div>
+                <div class="item-meta">⭐ 51,809 | 语言: Python | 核心领域: AI Agent</div>
+            </div>
+
+            <div class="item">
+                <div class="item-title"><a href="https://github.com/thunderbird/thunderbolt" target="_blank">thunderbird/thunderbolt - AI驱动的邮件客户端</a></div>
+                <div class="item-desc">Thunderbird团队推出的新一代邮件客户端Thunderbolt，集成AI功能，获得1,551颗星。该项目将AI能力融入传统邮件工具，代表了生产力工具的AI化趋势。</div>
+                <div class="item-meta">⭐ 1,551 | 语言: TypeScript | 核心领域: AI + 生产力工具</div>
+            </div>
+
+            <div class="item">
+                <div class="item-title"><a href="https://github.com/trending" target="_blank">2026年GitHub必存清单：Top 20 AI基础设施项目</a></div>
+                <div class="item-desc">社区整理的2026年GitHub Trending Top 20 AI基础设施项目，涵盖Agent框架、AI编程辅助、模型部署等多个方向。AI开发已进入"零人工"时代，这些项目正在重新定义开发流程。</div>
+                <div class="item-meta">⭐ 持续更新 | 核心领域: AI基础设施</div>
+            </div>
+        </div>
+
+        <!-- Section 3: LLM Progress -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon llm">🧠</div>
+                <div class="section-name">大模型技术进展</div>
+            </div>
+
+            <div class="item">
+                <div class="item-title"><a href="http://m.toutiao.com/group/7636395981654802959/" target="_blank">2026年5月全球AI模型评测：Claude 4家族登顶LMSYS Chatbot Arena</a></div>
+                <div class="item-desc">LMSYS Chatbot Arena最新盲测排名显示，Anthropic的Claude 4家族（尤其是引入隐式思维的版本）在人类真实体感偏好评测中位居榜首。该榜单基于真实用户双盲投票，是业界最具参考价值的模型评测之一。</div>
+                <div class="item-meta">来源: LMSYS Chatbot Arena</div>
+            </div>
+
+            <div class="item">
+                <div class="item-title"><a href="https://juejin.cn/post/7604036853129347087" target="_blank">AAAI 2026杰出论文：LLM2CLIP用大语言模型为CLIP换"聪明大脑"</a></div>
+                <div class="item-desc">同济大学、微软和麦考瑞大学的研究团队提出LLM2CLIP，通过将大语言模型的深厚知识"注入"到CLIP架构中，显著提升了长文本检索和多模态理解能力，获评AAAI 2026杰出论文。</div>
+                <div class="item-meta">来源: 掘金 / AAAI 2026</div>
+            </div>
+
+            <div class="item">
+                <div class="item-title"><a href="http://m.toutiao.com/group/7633273948771336755/" target="_blank">ACL 2026主会论文：大语言模型的表情符号语义混淆漏洞</a></div>
+                <div class="item-desc">ACL 2026主会录用论文揭示了大语言模型在处理Shell命令时的表情符号语义混淆问题——向AI发送"~"等特殊字符可能导致危险操作，如删除整个主目录。研究提醒开发者注意LLM在代码生成场景中的安全隐患。</div>
+                <div class="item-meta">来源: ACL 2026</div>
+            </div>
+
+            <div class="item">
+                <div class="item-title"><a href="http://m.toutiao.com/group/7610641527580197395/" target="_blank">研究发现：主流翻译系统持续将"LLM"误译为"法学硕士"</a></div>
+                <div class="item-desc">一项覆盖8个主流翻译系统和1820-2022年Google Books Ngram语料库的研究发现，几乎所有已部署的翻译系统都将"LLM"（Large Language Model）误译为"法学硕士"，揭示了AI术语在跨语言传播中的系统性问题。</div>
+                <div class="item-meta">来源: 学术研究</div>
+            </div>
+
+            <div class="item">
+                <div class="item-title"><a href="http://m.toutiao.com/group/7637496747232674340/" target="_blank">Claude 4隐式思维技术引领推理能力新突破</a></div>
+                <div class="item-desc">Anthropic的Claude 4系列引入了隐式思维(Thinking)机制，在复杂推理任务中表现大幅超越前代模型。该技术让模型在回答前进行内部推理链思考，显著提升了逻辑推理和数学能力。</div>
+                <div class="item-meta">来源: Anthropic</div>
+            </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon summary">💡</div>
+                <div class="section-name">今日要点总结</div>
+            </div>
+            <div class="summary-box">
+                <p>今日AI领域最重磅的消息是Anthropic以年收入300亿美元超越OpenAI成为美国AI新霸主，同时获得谷歌400亿美元投资和2000亿美元算力协议，AI产业正式从"御三家"进入Anthropic+谷歌两强争霸时代。马斯克解散xAI并将22万张GPU转租Anthropic更是为这场格局剧变增添了戏剧性。技术层面，Claude 4家族凭借隐式思维技术登顶LMSYS评测榜首，AAAI 2026和ACL 2026的论文也展示了LLM在多模态理解和安全领域的最新进展。GitHub上AI Agent项目持续火爆，superpowers和Hermes Agent等项目引领"零人工"开发新范式。</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            &copy; 2026 AI Daily Report &middot; Powered by SOLO AI
+        </div>
+    </div>
+</body>
+</html>
