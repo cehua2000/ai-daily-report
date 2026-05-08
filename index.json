@@ -1,20 +1,20 @@
-{
+﻿{
   "last_update": "2026-05-09",
   "stats": {
-    "total_news": 7,
-    "total_github": 5,
-    "total_llm": 5,
+    "total_news": 8,
+    "total_github": 7,
+    "total_llm": 6,
     "total_days": 1
   },
   "reports": [
     {
       "date": "2026-05-09",
-      "title": "2026-05-09 AI科技日报",
-      "summary": "Anthropic年收入300亿超越OpenAI成AI新霸主，获谷歌400亿投资；马斯克解散xAI；Claude 4登顶LMSYS评测；AI Agent项目持续火爆GitHub。",
+      "title": "2026-05-09 AI绉戞妧鏃ユ姤",
+      "summary": "OpenAI鍔犻€熷晢涓氬寲锛欸PT-5.5 Instant鍏ㄩ噺涓婄嚎銆丆hatGPT骞垮憡绯荤粺寮€鏀俱€丄I鎵嬫満閲忎骇鎻愬墠锛涗腑鍥紸I澶фā鍨嬭祫鏈笌鎶€鏈弻鐖嗗彂锛欴eepSeek浼板€?50浜跨編鍏冦€並imi铻嶈祫20浜跨編鍏冿紱ProgramBench鎻ず椤剁骇妯″瀷绯荤粺绾у伐绋嬭兘鍔涗笉瓒筹紱GitHub Trending琚獳I Agent鐢熸€佸叏闈富瀵笺€?,
       "file": "2026-05-09.html",
-      "news_count": 7,
-      "github_count": 5,
-      "llm_count": 5
+      "news_count": 8,
+      "github_count": 7,
+      "llm_count": 6
     }
   ]
 }
