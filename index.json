@@ -1,4 +1,4 @@
-﻿{
+{
   "last_update": "2026-05-09",
   "stats": {
     "total_news": 8,
@@ -9,8 +9,8 @@
   "reports": [
     {
       "date": "2026-05-09",
-      "title": "2026-05-09 AI绉戞妧鏃ユ姤",
-      "summary": "OpenAI鍔犻€熷晢涓氬寲锛欸PT-5.5 Instant鍏ㄩ噺涓婄嚎銆丆hatGPT骞垮憡绯荤粺寮€鏀俱€丄I鎵嬫満閲忎骇鎻愬墠锛涗腑鍥紸I澶фā鍨嬭祫鏈笌鎶€鏈弻鐖嗗彂锛欴eepSeek浼板€?50浜跨編鍏冦€並imi铻嶈祫20浜跨編鍏冿紱ProgramBench鎻ず椤剁骇妯″瀷绯荤粺绾у伐绋嬭兘鍔涗笉瓒筹紱GitHub Trending琚獳I Agent鐢熸€佸叏闈富瀵笺€?,
+      "title": "2026-05-09 AI科技日报",
+      "summary": "OpenAI加速商业化：GPT-5.5 Instant全量上线、ChatGPT广告系统开放、AI手机量产提前；中国AI大模型资本与技术双爆发；ProgramBench揭示顶级模型系统级工程能力不足；GitHub Trending被AI Agent生态全面主导。",
       "file": "2026-05-09.html",
       "news_count": 8,
       "github_count": 7,
